@@ -57,11 +57,11 @@ dnf5 install -y fastfetch git
 # KERNEL_VERSION=$(dnf list chromiumos-kernel -q --repofrompath "chromiumos-kernel,https://download.copr.fedorainfracloud.org/results/sihawken/chromiumos-kernel/fedora-$releasever-$basearch/" | awk '/chromiumos-kernel/ {print $2}' | head -n 1 | cut -d'-' -f1)-chromiumos
 # dnf5 -y install --allowerasing --nogpgcheck chromiumos-kernel --repofrompath "chromiumos-kernel,https://download.copr.fedorainfracloud.org/results/sihawken/chromiumos-kernel/fedora-$releasever-$basearch/"
 
-# Ensure Initramfs is generated
-depmod -a ${KERNEL_VERSION}
-export DRACUT_NO_XATTR=1
-/usr/bin/dracut --no-hostonly --kver "${KERNEL_VERSION}" --reproducible -v --add ostree -f "/lib/modules/${KERNEL_VERSION}/initramfs.img"
-chmod 0600 "/lib/modules/${KERNEL_VERSION}/initramfs.img"
+# # Ensure Initramfs is generated
+# depmod -a ${KERNEL_VERSION}
+# export DRACUT_NO_XATTR=1
+# /usr/bin/dracut --no-hostonly --kver "${KERNEL_VERSION}" --reproducible -v --add ostree -f "/lib/modules/${KERNEL_VERSION}/initramfs.img"
+# chmod 0600 "/lib/modules/${KERNEL_VERSION}/initramfs.img"
 
 ## CLEAN UP
 # Clean up dnf cache to reduce image size
