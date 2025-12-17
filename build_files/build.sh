@@ -50,15 +50,18 @@ wget -O /usr/bin/ectool https://files.tree123.org/utils/x86_64/gnu/ectool && chm
 # Niceties
 dnf5 install -y fastfetch git
 
-## CHROMEBOOK KERNEL
-KERNEL_VERSION=$(dnf list chromiumos-kernel -q --repofrompath "chromiumos-kernel,https://download.copr.fedorainfracloud.org/results/sihawken/chromiumos-kernel/fedora-$releasever-$basearch/" | awk '/chromiumos-kernel/ {print $2}' | head -n 1 | cut -d'-' -f1)-chromiumos
-dnf5 -y install --allowerasing --nogpgcheck chromiumos-kernel --repofrompath "chromiumos-kernel,https://download.copr.fedorainfracloud.org/results/sihawken/chromiumos-kernel/fedora-$releasever-$basearch/"
+# Tried to compile the default chromebook kernel and package it for 
+# Fedora, but as of yet, I am not successful.
 
-# Ensure Initramfs is generated
-depmod -a ${KERNEL_VERSION}
-export DRACUT_NO_XATTR=1
-/usr/bin/dracut --no-hostonly --kver "${KERNEL_VERSION}" --reproducible -v --add ostree -f "/lib/modules/${KERNEL_VERSION}/initramfs.img"
-chmod 0600 "/lib/modules/${KERNEL_VERSION}/initramfs.img"
+# ## CHROMEBOOK KERNEL
+# KERNEL_VERSION=$(dnf list chromiumos-kernel -q --repofrompath "chromiumos-kernel,https://download.copr.fedorainfracloud.org/results/sihawken/chromiumos-kernel/fedora-$releasever-$basearch/" | awk '/chromiumos-kernel/ {print $2}' | head -n 1 | cut -d'-' -f1)-chromiumos
+# dnf5 -y install --allowerasing --nogpgcheck chromiumos-kernel --repofrompath "chromiumos-kernel,https://download.copr.fedorainfracloud.org/results/sihawken/chromiumos-kernel/fedora-$releasever-$basearch/"
+
+# # Ensure Initramfs is generated
+# depmod -a ${KERNEL_VERSION}
+# export DRACUT_NO_XATTR=1
+# /usr/bin/dracut --no-hostonly --kver "${KERNEL_VERSION}" --reproducible -v --add ostree -f "/lib/modules/${KERNEL_VERSION}/initramfs.img"
+# chmod 0600 "/lib/modules/${KERNEL_VERSION}/initramfs.img"
 
 ## CLEAN UP
 # Clean up dnf cache to reduce image size
